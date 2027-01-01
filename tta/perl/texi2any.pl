@@ -2414,10 +2414,10 @@ if ($call_texi2dvi) {
            .join('|', (get_conf('TEXI2DVI'), @texi2dvi_args, @ARGV))."\n";
     }
     exec { get_conf('TEXI2DVI') } (get_conf('TEXI2DVI'), @texi2dvi_args, @ARGV);
-  } else {
-    $error_count++;
-    _exit($error_count, \%opened_files);
   }
+  # No TEXI2DVI, or it couldn't be started, as exec has warned.
+  $error_count++;
+  _exit($error_count, \%opened_files);
 }
 
 1;
